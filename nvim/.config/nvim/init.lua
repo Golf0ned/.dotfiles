@@ -171,6 +171,12 @@ require("lazy").setup({
                 },
             },
         },
+        {
+            "MeanderingProgrammer/render-markdown.nvim",
+            dependencies = { "nvim-mini/mini.nvim" },
+            ft = "markdown",
+            opts = {},
+        },
 
         --
         -- 2. Navigation
@@ -415,11 +421,6 @@ require("lazy").setup({
         --
         {
             "nvim-treesitter/nvim-treesitter-context",
-            opts = {},
-        },
-        {
-            "MeanderingProgrammer/render-markdown.nvim",
-            dependencies = { "nvim-mini/mini.nvim" },
             opts = {},
         },
     },
