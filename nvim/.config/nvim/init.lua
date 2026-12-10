@@ -70,8 +70,37 @@ vim.keymap.set({ "n", "v" }, "<leader>d", [["_d]])
 -- Join keeps line
 vim.keymap.set("n", "J", "mzJ`z")
 
+-- Indent width
+for _, n in ipairs({ 2, 4, 8 }) do
+    vim.keymap.set("n", "<leader>;i" .. n, function()
+        vim.o.tabstop = n
+        vim.o.softtabstop = n
+        vim.o.shiftwidth = n
+    end, { desc = "Indent width " .. n })
+end
+
+-- Toggle linewrap
+vim.keymap.set("n", "<leader>;w", function()
+    local on = not vim.wo.wrap
+    vim.wo.wrap = on
+    vim.wo.linebreak = on
+    vim.wo.breakindent = on
+    vim.wo.breakindentopt = on and "list:-1,min:20" or ""
+end, { desc = "Toggle line wrap" })
+
 -- Presenter mode (i have used this once!)
-vim.keymap.set("n", "<leader>;;", "<cmd>set background=light<cr><cmd>colorscheme retrobox<cr>")
+local presenter_prev
+vim.keymap.set("n", "<leader>;;", function()
+    if presenter_prev then
+        vim.o.background = presenter_prev.bg
+        vim.cmd.colorscheme(presenter_prev.scheme)
+        presenter_prev = nil
+    else
+        presenter_prev = { bg = vim.o.background, scheme = vim.g.colors_name or "default" }
+        vim.o.background = "light"
+        vim.cmd.colorscheme("retrobox")
+    end
+end, { desc = "Toggle presenter mode" })
 
 -- Open config
 vim.keymap.set("n", "<leader>;n", function()
