@@ -20,7 +20,7 @@ vim.o.shiftwidth = 4
 vim.o.expandtab = true
 vim.o.smartindent = true
 
--- Undo
+-- State
 vim.o.swapfile = false
 vim.o.backup = false
 vim.o.undodir = os.getenv("HOME") .. "/.vim/undodir"
@@ -109,7 +109,6 @@ end)
 
 --
 -- Plugins
--- (switching to vim.pack eventually)
 --
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
 if not (vim.uv or vim.loop).fs_stat(lazypath) then
@@ -217,8 +216,6 @@ require("lazy").setup({
             opts = {
                 watch_for_changes = true,
                 keymaps = {
-                    ["-"] = { "actions.parent", mode = "n" },
-                    ["_"] = { "actions.open_cwd", mode = "n" },
                     ["<C-h>"] = false,
                     ["<C-l>"] = false,
                 },
@@ -235,34 +232,12 @@ require("lazy").setup({
             },
         },
         {
-            "ThePrimeagen/harpoon",
-            branch = "harpoon2",
-            dependencies = { "nvim-lua/plenary.nvim" },
-            config = function()
-                local harpoon = require("harpoon")
-                harpoon:setup()
-
-                vim.keymap.set("n", "<leader>hh", function()
-                    harpoon.ui:toggle_quick_menu(harpoon:list())
-                end)
-                vim.keymap.set("n", "<leader>ha", function()
-                    harpoon:list():add()
-                end)
-                for i = 1, 5 do
-                    vim.keymap.set("n", "<leader>h" .. i, function()
-                        harpoon:list():select(i)
-                    end)
-                end
-            end,
-        },
-        {
             "christoomey/vim-tmux-navigator",
             keys = {
-                { "<c-h>",  "<cmd><C-U>TmuxNavigateLeft<cr>" },
-                { "<c-j>",  "<cmd><C-U>TmuxNavigateDown<cr>" },
-                { "<c-k>",  "<cmd><C-U>TmuxNavigateUp<cr>" },
-                { "<c-l>",  "<cmd><C-U>TmuxNavigateRight<cr>" },
-                { "<c-\\>", "<cmd><C-U>TmuxNavigatePrevious<cr>" },
+                { "<c-h>", "<cmd><C-U>TmuxNavigateLeft<cr>" },
+                { "<c-j>", "<cmd><C-U>TmuxNavigateDown<cr>" },
+                { "<c-k>", "<cmd><C-U>TmuxNavigateUp<cr>" },
+                { "<c-l>", "<cmd><C-U>TmuxNavigateRight<cr>" },
             },
         },
 
